@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        textarea{
+            margin: 20px;
+            width: 400px;
+            height: 100px;
+            
+        }
+        
+    </style>
+</head>
+<body>
+    <select id="fontfamily" onchange="fontfamily()">
+        <option id="f1" value="Times New Roman">Times New Roman</option>
+        <option id="f2" value="fantasy">fantasy</option>
+        <option id="f3" value="Arial">Arial</option>
+    </select>
+    <select id="pixel" onchange="fontsize()">
+        <option value="10px"> 10px</option>
+        <option value="15px">15px</option>
+        <option value="20px">20px</option>
+    </select>
+     <input id="c1"  type="checkbox" > Italik
+     <input id="c2"  type="checkbox"> bold
+    <input  id="c3"  type="checkbox"> Underline
+   <br>
+    <textarea  id="txa">Lorem ipsum dolor consectetur adipisicing.</textarea>
+    <script>
+       
+const textArea = document.getElementById("txa");
+const boldCheck = document.getElementById("c2");
+const italicCheck = document.getElementById("c1");
+const underLine = document.getElementById("c3");
+const roman = document.getElementById("f1");
+const fantazy = document.getElementById("f2");
+const arial = document.getElementById("f3");
+
+boldCheck.addEventListener("change", function() {
+  if (boldCheck.checked) {
+    textArea.style.fontWeight = "bold";
+  } else {
+    textArea.style.fontWeight = "normal";
+  }
+});
+
+italicCheck.addEventListener("change", function() {
+  if (italicCheck.checked) {
+    textArea.style.fontStyle = "italic";
+  } else {
+    textArea.style.fontStyle = "normal";
+  }
+});
+underLine.addEventListener("change", function() {
+  if (underLine.checked) {
+    textArea.style.textDecoration= "underline";
+  } else {
+    textArea.style.textDecoration = "none";
+  }
+});
+roman.addEventListener("change", function(){
+  if(roman.value){
+  textArea.style.fontFamily = 'Times New Roman'}
+})
+
+function fontfamily() {
+           const datalist = document.getElementById("fontfamily");
+           const font = datalist.value; 
+            textArea.style.fontFamily = font;
+
+}
+function fontsize() {
+           const datalist2 = document.getElementById("pixel");
+           const fontsize = datalist2.value; 
+            textArea.style.fontSize = fontsize;
+
+}
+
+    </script>
+</body>
+</html>

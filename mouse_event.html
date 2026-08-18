@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            background-color: yellow;
+            width: 500px;
+            height: 40px;
+            text-align: center;
+            padding:10px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <p id="prg">Can i Heilp you?</p>
+        <script>
+            document.getElementById("prg").addEventListener("mouseenter", mouseEnter);
+document.getElementById("prg").addEventListener("mouseleave", mouseLeave);
+
+function mouseEnter() {
+  document.getElementById("prg").innerHTML = "Hello Word";
+}
+
+function mouseLeave() {
+  document.getElementById("prg").innerHTML = "Can i Heilp you?";
+}
+        </script>
+    </div>
+</body>
+</html>
